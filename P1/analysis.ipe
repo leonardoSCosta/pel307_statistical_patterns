@@ -1,0 +1,361 @@
+<?xml version="1.0"?>
+<!DOCTYPE ipe SYSTEM "ipe.dtd">
+<ipe version="70212" creator="Ipe 7.2.13">
+<info created="D:20211109152706" modified="D:20211110184811"/>
+<preamble>\usepackage{amsmath}</preamble>
+<ipestyle name="basic">
+<symbol name="arrow/arc(spx)">
+<path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/farc(spx)">
+<path stroke="sym-stroke" fill="white" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/ptarc(spx)">
+<path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-0.8 0 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/fptarc(spx)">
+<path stroke="sym-stroke" fill="white" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-0.8 0 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="mark/circle(sx)" transformations="translations">
+<path fill="sym-stroke">
+0.6 0 0 0.6 0 0 e
+0.4 0 0 0.4 0 0 e
+</path>
+</symbol>
+<symbol name="mark/disk(sx)" transformations="translations">
+<path fill="sym-stroke">
+0.6 0 0 0.6 0 0 e
+</path>
+</symbol>
+<symbol name="mark/fdisk(sfx)" transformations="translations">
+<group>
+<path fill="sym-fill">
+0.5 0 0 0.5 0 0 e
+</path>
+<path fill="sym-stroke" fillrule="eofill">
+0.6 0 0 0.6 0 0 e
+0.4 0 0 0.4 0 0 e
+</path>
+</group>
+</symbol>
+<symbol name="mark/box(sx)" transformations="translations">
+<path fill="sym-stroke" fillrule="eofill">
+-0.6 -0.6 m
+0.6 -0.6 l
+0.6 0.6 l
+-0.6 0.6 l
+h
+-0.4 -0.4 m
+0.4 -0.4 l
+0.4 0.4 l
+-0.4 0.4 l
+h
+</path>
+</symbol>
+<symbol name="mark/square(sx)" transformations="translations">
+<path fill="sym-stroke">
+-0.6 -0.6 m
+0.6 -0.6 l
+0.6 0.6 l
+-0.6 0.6 l
+h
+</path>
+</symbol>
+<symbol name="mark/fsquare(sfx)" transformations="translations">
+<group>
+<path fill="sym-fill">
+-0.5 -0.5 m
+0.5 -0.5 l
+0.5 0.5 l
+-0.5 0.5 l
+h
+</path>
+<path fill="sym-stroke" fillrule="eofill">
+-0.6 -0.6 m
+0.6 -0.6 l
+0.6 0.6 l
+-0.6 0.6 l
+h
+-0.4 -0.4 m
+0.4 -0.4 l
+0.4 0.4 l
+-0.4 0.4 l
+h
+</path>
+</group>
+</symbol>
+<symbol name="mark/cross(sx)" transformations="translations">
+<group>
+<path fill="sym-stroke">
+-0.43 -0.57 m
+0.57 0.43 l
+0.43 0.57 l
+-0.57 -0.43 l
+h
+</path>
+<path fill="sym-stroke">
+-0.43 0.57 m
+0.57 -0.43 l
+0.43 -0.57 l
+-0.57 0.43 l
+h
+</path>
+</group>
+</symbol>
+<symbol name="arrow/fnormal(spx)">
+<path stroke="sym-stroke" fill="white" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/pointed(spx)">
+<path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-0.8 0 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/fpointed(spx)">
+<path stroke="sym-stroke" fill="white" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-0.8 0 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/linear(spx)">
+<path stroke="sym-stroke" pen="sym-pen">
+-1 0.333 m
+0 0 l
+-1 -0.333 l
+</path>
+</symbol>
+<symbol name="arrow/fdouble(spx)">
+<path stroke="sym-stroke" fill="white" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-1 -0.333 l
+h
+-1 0 m
+-2 0.333 l
+-2 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/double(spx)">
+<path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-1 -0.333 l
+h
+-1 0 m
+-2 0.333 l
+-2 -0.333 l
+h
+</path>
+</symbol>
+<pen name="heavier" value="0.8"/>
+<pen name="fat" value="1.2"/>
+<pen name="ultrafat" value="2"/>
+<symbolsize name="large" value="5"/>
+<symbolsize name="small" value="2"/>
+<symbolsize name="tiny" value="1.1"/>
+<arrowsize name="large" value="10"/>
+<arrowsize name="small" value="5"/>
+<arrowsize name="tiny" value="3"/>
+<color name="red" value="1 0 0"/>
+<color name="green" value="0 1 0"/>
+<color name="blue" value="0 0 1"/>
+<color name="yellow" value="1 1 0"/>
+<color name="orange" value="1 0.647 0"/>
+<color name="gold" value="1 0.843 0"/>
+<color name="purple" value="0.627 0.125 0.941"/>
+<color name="gray" value="0.745"/>
+<color name="brown" value="0.647 0.165 0.165"/>
+<color name="navy" value="0 0 0.502"/>
+<color name="pink" value="1 0.753 0.796"/>
+<color name="seagreen" value="0.18 0.545 0.341"/>
+<color name="turquoise" value="0.251 0.878 0.816"/>
+<color name="violet" value="0.933 0.51 0.933"/>
+<color name="darkblue" value="0 0 0.545"/>
+<color name="darkcyan" value="0 0.545 0.545"/>
+<color name="darkgray" value="0.663"/>
+<color name="darkgreen" value="0 0.392 0"/>
+<color name="darkmagenta" value="0.545 0 0.545"/>
+<color name="darkorange" value="1 0.549 0"/>
+<color name="darkred" value="0.545 0 0"/>
+<color name="lightblue" value="0.678 0.847 0.902"/>
+<color name="lightcyan" value="0.878 1 1"/>
+<color name="lightgray" value="0.827"/>
+<color name="lightgreen" value="0.565 0.933 0.565"/>
+<color name="lightyellow" value="1 1 0.878"/>
+<dashstyle name="dashed" value="[4] 0"/>
+<dashstyle name="dotted" value="[1 3] 0"/>
+<dashstyle name="dash dotted" value="[4 2 1 2] 0"/>
+<dashstyle name="dash dot dotted" value="[4 2 1 2 1 2] 0"/>
+<textsize name="large" value="\large"/>
+<textsize name="small" value="\small"/>
+<textsize name="tiny" value="\tiny"/>
+<textsize name="Large" value="\Large"/>
+<textsize name="LARGE" value="\LARGE"/>
+<textsize name="huge" value="\huge"/>
+<textsize name="Huge" value="\Huge"/>
+<textsize name="footnote" value="\footnotesize"/>
+<textstyle name="center" begin="\begin{center}" end="\end{center}"/>
+<textstyle name="itemize" begin="\begin{itemize}" end="\end{itemize}"/>
+<textstyle name="item" begin="\begin{itemize}\item{}" end="\end{itemize}"/>
+<gridsize name="4 pts" value="4"/>
+<gridsize name="8 pts (~3 mm)" value="8"/>
+<gridsize name="16 pts (~6 mm)" value="16"/>
+<gridsize name="32 pts (~12 mm)" value="32"/>
+<gridsize name="10 pts (~3.5 mm)" value="10"/>
+<gridsize name="20 pts (~7 mm)" value="20"/>
+<gridsize name="14 pts (~5 mm)" value="14"/>
+<gridsize name="28 pts (~10 mm)" value="28"/>
+<gridsize name="56 pts (~20 mm)" value="56"/>
+<anglesize name="90 deg" value="90"/>
+<anglesize name="60 deg" value="60"/>
+<anglesize name="45 deg" value="45"/>
+<anglesize name="30 deg" value="30"/>
+<anglesize name="22.5 deg" value="22.5"/>
+<opacity name="10%" value="0.1"/>
+<opacity name="30%" value="0.3"/>
+<opacity name="50%" value="0.5"/>
+<opacity name="75%" value="0.75"/>
+<tiling name="falling" angle="-60" step="4" width="1"/>
+<tiling name="rising" angle="30" step="4" width="1"/>
+</ipestyle>
+<page>
+<layer name="alpha"/>
+<layer name="beta"/>
+<layer name="gamma"/>
+<layer name="delta"/>
+<layer name="epsilon"/>
+<view layers="alpha beta gamma delta epsilon" active="epsilon"/>
+<path layer="alpha" matrix="1.13788 0 0 1.33333 -5.78303 -192" stroke="black" pen="fat" arrow="normal/normal">
+264 724 m
+264 688 l
+</path>
+<group matrix="1.13788 0 0 1.33333 -23.9892 -362.667">
+<path matrix="1 0 0 1 0 -8" stroke="black" pen="fat">
+232 824 m
+232 808 l
+328 808 l
+328 824 l
+h
+</path>
+<text matrix="1 0 0 1 6.239 -11.459" transformations="translations" pos="236 816" stroke="black" type="label" width="88.732" height="8.302" depth="0" valign="baseline" size="large">Análise de Dados</text>
+</group>
+<path matrix="1.13788 0 0 1.33333 -5.78303 -192" stroke="black" pen="fat">
+80 768 m
+80 724 l
+192 724 l
+192 768 l
+h
+</path>
+<text matrix="1.13788 0 0 1.33333 1.00502 -30.156" transformations="translations" pos="80 608" stroke="black" type="label" width="117.545" height="8.306" depth="2.03" valign="baseline" size="large">Formulação Conceitual</text>
+<text matrix="1.13788 0 0 1.33333 -14.8861 -169.249" transformations="translations" pos="88 736" stroke="black" type="minipage" width="128" height="20.74" depth="15.79" valign="baseline" size="large">\begin{itemize}
+\item Questões binárias
+\item Respostas binárias
+\end{itemize}</text>
+<path matrix="1.13788 0 0 1.33333 -5.78303 -208" stroke="black" pen="fat">
+80 752 m
+192 752 l
+</path>
+<text matrix="1.13788 0 0 1.33333 3.38775 -31.2787" transformations="translations" pos="240 608" stroke="black" type="label" width="37.455" height="8.302" depth="0" valign="baseline" size="large">Análise</text>
+<text matrix="1.13788 0 0 1.33333 130.57 -169.26" transformations="translations" pos="88 736" stroke="black" type="minipage" width="112.34" height="9.792" depth="4.82" valign="baseline" size="large">\begin{itemize}
+\item Regra de decisão
+\end{itemize}
+</text>
+<path matrix="1.13788 0 0 1.33333 139.866 -192" stroke="black" pen="fat">
+80 768 m
+80 724 l
+192 724 l
+192 768 l
+h
+</path>
+<path matrix="1.13788 0 0 1.33333 -23.9892 -208" stroke="black" pen="fat">
+224 752 m
+336 752 l
+</path>
+<text matrix="1.13788 0 0 1.33333 -26.455 -31.2787" transformations="translations" pos="388 608" stroke="black" type="label" width="52.092" height="8.302" depth="0" valign="baseline" size="large">Conclusão</text>
+<text matrix="1.13788 0 0 1.33333 276.233 -169.257" transformations="translations" pos="88 736" stroke="black" type="minipage" width="112.315" height="8.637" depth="3.65" valign="baseline" size="large">\begin{itemize}
+\item Decisão binária
+\end{itemize}
+</text>
+<path matrix="1.13788 0 0 1.33333 285.515 -192" stroke="black" pen="fat">
+80 768 m
+80 724 l
+192 724 l
+192 768 l
+h
+</path>
+<path matrix="1.13788 0 0 1.33333 -42.1953 -208" stroke="black" pen="fat">
+368 752 m
+480 752 l
+</path>
+<path matrix="1.13788 0 0 1.33333 -5.78303 -192" stroke="black" pen="fat" arrow="normal/normal">
+136 724 m
+136 704 l
+240 704 l
+240 688 l
+</path>
+<path matrix="1.13788 0 0 1.33333 -5.78303 -192" stroke="black" pen="fat" arrow="normal/normal">
+392 724 m
+392 704 l
+288 704 l
+288 688 l
+</path>
+<text matrix="1.13788 0 0 1.33333 3.68019 -277.217" transformations="translations" pos="20 816" stroke="black" type="label" width="57.021" height="8.302" depth="0" valign="baseline" size="large">\textbf{Conceitos}</text>
+<text matrix="1.13788 0 0 1.33333 -19.4376 -275.331" transformations="translations" pos="44 792" stroke="black" type="label" width="48.392" height="8.307" depth="2.32" valign="baseline" size="large">\textbf{Estágios}</text>
+<text layer="epsilon" matrix="1 0 0 1 -28 -72" transformations="translations" pos="80 744" stroke="black" type="minipage" width="212" height="34.738" depth="29.82" valign="top" size="Large">Questão binária
+\begin{itemize}
+\item H: A hip. nula é falsa?
+\item C: A classe é igual a 1?
+\end{itemize}
+
+</text>
+<text layer="beta" matrix="1 0 0 1 240 -56" transformations="translations" pos="80 744" stroke="black" type="minipage" width="256" height="60.803" depth="55.96" valign="top" size="Large">Resposta binária
+\begin{itemize}
+\item H: $\begin{cases}0, \text{ hip. nula válida } \\ 1, \text{ hip. nula falsa}\end{cases}$
+\item C: $\begin{cases}0, \text{ classe = 0} \\ 1, \text{ classe = 1}\end{cases}$
+\end{itemize}</text>
+<text layer="gamma" matrix="1 0 0 1 -196 -144" transformations="translations" pos="236 704" stroke="black" type="minipage" width="232" height="33.348" depth="28.42" valign="top" size="Large">Regra de decisão
+\begin{itemize}
+\item H: Teste estatístico (\textit{p~value} + $\alpha$)
+\item C: Classificador treinado
+\end{itemize}</text>
+<text layer="delta" matrix="1 0 0 1 -8 -200" transformations="translations" pos="320 712" stroke="black" type="minipage" width="248" height="59.413" depth="54.56" valign="top" size="Large">Decisão binária
+\begin{itemize}
+\item H: $\begin{cases}0, \text{Não rejeitar a hip. nula} \\ 1, \text{Rejeitar a hip. nula }\end{cases}$
+\item C: $\begin{cases}0, \text{Atrib. classe = 0} \\ 1, \text{Atrib. classe = 1}\end{cases}$
+\end{itemize}</text>
+</page>
+</ipe>

@@ -1,0 +1,157 @@
+= Resumo - Statistical Hypothesis testing versus Machine Learning Binary Classification: Distinctions and Guidelines
+
+== Introdução
+
+Tomar decisões de forma binária é uma tarefa comum no dia-a-dia do ser humano,
+por exemplo, quando médicos têm que decidir se um paciente com COVID-19 deve
+ser hospitalizado ou não.
+
+Na ciência de dados existem duas poderosas ferramentas para nos auxiliar nessas
+decisões: o teste de hipótese e a classificação binária. No entanto, ainda
+existe uma certa confusão em relação à quando aplicar cada uma dessas técnicas,
+e também sobre as diferenças entre elas.
+
+== Objetivo
+
+Dessa forma, o objetivo deste artigo é elucidar as diferenças entre o teste de
+hipótese e classificação binária. Para isso, serão apresentados alguns exemplos
+e destacadas as diferenças entre a aplicação de cada ferramenta.
+
+Também serão apresentadas 5 orientações para ajudar a decidir entre a aplicação
+do teste de hipótese ou da classificação binária.
+
+Rotatória:
+
+* _instances_, _individuals_, _objects_, _observations_ e _data points_;
+* _features_, _variables_, _covariates_ e _attributes_.
+
+== Diferenças entre teste de hipótese e classificação binária
+
+* Teste de hipótese
+** Inferência (_inference_) -> Estatística
+** A resposta não é observável (uma verdade não observável de uma população não
+   vista)
+** Vem da ideia de *significância estatística*, que significa que os dados
+   observados possuem uma forte evidência contra um _hipótese nula_, o padrão.
+   (Exemplo do biomarcador de COVID-19 no sangue)
+*** A hipótese nula é que o gene não exibe uma diferença considerável entre
+    pacientes saudáveis e infectados, ou seja, o gene não é considerado um
+    biomarcador a não ser que ele expresse uma diferença considerável nos
+    pacientes (atitude conservadora).
+
+* Classificação binária
+** Previsão (_prediction_) -> _Machine Learning_
+** A resposta é observável
+** Pertence à categoria de aprendizado supervisionado, pois a classificação
+   binária é supervisionada pelos dados de treinamento, onde, cada instância é
+   identificada com sua respectiva classe (0 ou 1). É importante que os dados
+   de treinamento sejam boas representação das novas instâncias a serem
+   previstas.
+
+=== Dados em termos de decisão binária
+
+Duas distinções entre o teste de hipótese e classificação binária:
+
+. Número de instâncias para tomar uma decisão dada uma regra de decisão.
+. Disponibilidade de respostas binárias nos dados.
+
+* Teste de hipótese
+** Um conjunto de instâncias são analisadas (_sample_ em estatística) (>= 1).
+*** No caso onde é investigado se um gene é um biomarcador de COVID-19, o
+    pesquisador coleta amostras de diversas pessoas (infectadas e saudáveis)
+    para decidir se o gene é, ou não, um biomarcador. Mais de um gene pode ser
+    investigado ao mesmo tempo (_multiple testing_), mas ainda assim, mais de
+    uma instância deve ser analisada para cada gene.
+** A questão binária é em relação à validade da hipótese nula. Não há resposta
+   nos dados.
+** Não existe um conceito de dados de treinamento.
+
+* Classificação binária
+** Somente uma instância é necessária (= 1). Toma uma decisão para cada
+   instância.
+** A questão binária é em relação à classe da instância (_binary label_). Há
+   resposta nos dados.
+** Não é possível criar uma regra de decisão onde todos os dados possuem a
+   mesmas classe. Os dados de treinamento são um componente essencial.
+
+=== Construção de regras de decisão
+
+* Teste de hipótese
+** A regra de decisão (teste estatístico) é composta de três componentes:
+. Um teste estatístico que resume os dados.
+. A distribuição do teste estatístico sob a hipótese nula.
+. Um nível de significância _alfa_ definido pelo usuário (0.05 por convenção),
+  que indica a tolerância à erros de tipo I. (A probabilidade condicional de
+  rejeitar erroneamente a hipótese nula).
+*** Os dois primeiros componentes levam à um _p-value_ entre 0 e 1, dessa
+    forma, caso a hipótese nula leve à um valor inferior à _alfa_ ela é
+    rejeitada.
+** Alguns testes estatísticos comuns são:
+. _Student's t test_
+. _Wilcoxon's rank-sum test_ (Usado quando as instâncias não seguem uma
+  distribuição normal mas são independentes)
+
+É importante notar que a construção de uma regra de decisão não depende dos
+dados coletados. Por exemplo, no _Student's t test_ basta que os dois conjuntos
+de instâncias sigam uma distribuição normal, a regra de decisão precisa somente
+do valor _alfa_ e da quantidade de amostras.
+
+* Classificação binária
+** Neste caso, não existem regras de decisão prontas, ou seja, uma regra deve
+   ser construída para cada aplicação. (Exceto classificação de imagens e
+   reconhecimento de fala)
+** Aqui, o mais importante é decidir qual algoritmo de aprendizado deve ser
+   utilizado (_logistic regression, SVM, random forests, gradient boosting, NN,
+   DNN_)
+
+=== Critério de avaliação
+
+* Teste de hipótese
+** Avaliado em relação à potência, isto é, a probabilidade condicional de
+   rejeitar corretamente uma hipótese nula dado que ela não é válida.
+   (Identificar corretamente um biomarcador)
+** O Lema de Neyman-Pearson define, teoricamente, qual o teste de maior
+   potência, mas isso geralmente não é possível de ser realizado na prática. O
+   mais comum é escolher o teste cujas premissas são mais próximas do conjunto
+   de dados.
+
+* Classificação binária
+** Mais fácil de ser avaliada, geralmente é baseado em algum teste de acurácia.
+** Avaliação é feita a partir da classificação dos dados não utilizados no
+   treinamento (_cross validation_)
+** Existem _approaches_ estatísticos para validar uma regra de decisão sem
+   precisar dividir os dados (poucas amostras), mas não há garantia que a regra
+   obtida irá generalizar de forma satisfatória. (AIC - _Akaike's Information
+   Criterion_; BIC - _Bayesian Information Criterion_)
+*** Requerem que alguns premissas estatísticas sejam verdadeiras, ao contrário
+    do _cross-validation_
+** Pode ser simétrica ou assimétrica (é melhor errar uma classe em relação à
+   outra FN\/ e FP/\)
+** No caso assimétrico existem algumas formas de lidar com isso:
+*** _Frameworks_
+**** _cost-sensitive learning_: Consegue atingir uma baixa taxa de FN em
+     relação aos FP através de um ajuste de pesos na função objetivo.
+**** _Neyman-Pearson classification_: Garante alto controle de probabilidade na
+     taxa de FN enquanto minimiza a taxa de FP.
+*** Critérios
+**** AUROC - _Area Under a Receiver Operating Characteristic Curve_: É
+     invariante em relação ao tamanho da população de cada classe, mas pode ser
+     otimista demais se as classes forem desbalanceadas.
+**** AUPRC - _Area Under a Precision-Recall Curve_: Não é invariante, porém,
+     não possui o problema de ser otimista demais.
+
+Dado um conjunto infinito de amostras, o teste de hipótese é capaz de atingir
+potência máxima (1), ou seja, caso sejam coletadas amostras de sangues de todos
+os seres humanos na Terra, é impossível não saber se um gene é biomarcador de
+COVID-19. Já no caso da classificação binária isso não acontece, mesmo que
+sejam fornecidas todas as amostras possíveis para treinamento ainda podem ser
+cometidos erros.
+
+== Cinco orientações práticas para escolher entre teste de hipótese e classificação binária
+
+. Quais serão as instâncias e as features
+. Listar as decisões binárias a tomar
+. Verificar a disponibilidade de respostas binárias nos dados
+. Número de instâncias necessárias para tomar uma decisão
+. Avaliar a natureza das questões binárias
+

@@ -1,0 +1,355 @@
+\documentclass{beamer}
+\usetheme{ALUF}
+
+\usepackage[utf8]{inputenc}
+% \usepackage{palatino}
+% \usepackage[T1]{fontenc}
+\RequirePackage[brazil]{babel}
+\usepackage{lmodern}
+\usepackage[expert]{mathdesign}
+\usepackage{amsmath}
+\usepackage{multimedia}
+\usepackage{booktabs, multirow}
+\usepackage{color, colortbl} % Para colorir a tabela
+\usepackage{caption}
+\captionsetup{labelformat=empty,labelsep=none}
+
+\geometry{papersize={23cm,12cm}}
+\usepackage[protrusion=true,expansion=true,tracking=true,kerning=true]{microtype}
+
+\title{Seminário --- Reconhecimento de Padrões em Estatística}
+\subtitle{Reconhecimento de Dor em Imagens}
+
+\author{Leonardo da Silva Costa}
+\date{\today}
+%\institute{\url{email@some-cool-place.ext}\\\url{http://www.cool-url.com}}
+
+\begin{document}
+
+\begin{frame}[plain,t]
+\titlepage
+\end{frame}
+
+\begin{frame}% [plain,t]
+    \frametitle{Sumário}
+    \tableofcontents
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Introdução}
+
+
+\subsection{UNBC-McMaster Shoulder Pain Expression}
+
+\begin{frame}
+\frametitle{UNBC-McMaster Shoulder Pain Expression}
+\framesubtitle{Dataset}
+\begin{figure}[!htb]
+    \begin{minipage}{0.3\linewidth}
+        \begin{itemize}
+        \item 25 Pacientes
+        \item 200 Vídeos
+        \item 48,398 frames
+        \item AAM 66 pontos
+        \end{itemize}
+    \end{minipage}%
+    \begin{minipage}{0.7\linewidth}
+        \centering
+        \caption{Distribuição das intensidades de dor.}\label{fig:dist_int_dor}
+        \includegraphics[width=\linewidth]{./Imagens/Database_format.pdf}
+    \end{minipage}
+\end{figure}
+
+
+\end{frame}
+
+\subsection{Pré-Processamento}
+
+\begin{frame}
+    \frametitle{Pré-Processamento}
+    \begin{figure}[!htb]
+        \begin{minipage}{0.3\linewidth}
+            \begin{itemize}
+                \item Detecção da face + AAM
+            \end{itemize}
+        \end{minipage}%
+        \begin{minipage}{0.5\linewidth}
+            \centering
+            \caption{Face detectada com o AAM.}\label{fig:aam}
+            \includegraphics[width=0.3\linewidth]{./Imagens/AAM_pre_proc.png}
+        \end{minipage}
+        \begin{minipage}{0.3\linewidth}
+            \begin{itemize}
+                \item Correção de rotação
+            \end{itemize}
+        \end{minipage}%
+        \begin{minipage}{0.5\linewidth}
+            \hfill
+        \end{minipage}
+        \begin{minipage}{0.3\linewidth}
+            \begin{itemize}
+                \item Recorte do fundo, conversão para PB
+            \end{itemize}
+        \end{minipage}%
+        \begin{minipage}{0.5\linewidth}
+            \centering
+            \caption{Recorte do fundo.}\label{fig:aam_fim}
+            \includegraphics[width=0.3\linewidth]{./Imagens/AAM_fim_pre_proc.png}
+        \end{minipage}
+        \begin{minipage}{0.3\linewidth}
+            \begin{itemize}
+                \item Tamanho final: $96\times 96$
+            \end{itemize}
+        \end{minipage}%
+        \begin{minipage}{0.5\linewidth}
+            \hfill
+        \end{minipage}
+    \end{figure}
+\end{frame}
+
+%\subsection{Objetivos}
+%\begin{frame}
+  %\frametitle{Objetivos}
+%\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Desenvolvimento}
+
+\subsection{Classes}
+\begin{frame}
+  \frametitle{Classes}
+  \begin{figure}[!htb]
+      \begin{minipage}{0.3\linewidth}
+          \begin{itemize}
+              \item Baseado em Hammal e Cohn (2012)
+          \end{itemize}
+      \end{minipage}%
+      \begin{minipage}{0.7\linewidth}
+          \begin{table}[!htb]
+              \centering
+              \begin{tabular}{ccl}
+                  \toprule
+                  Classe & PSPI & Intensidade \\ \toprule
+                  1 & $= 0$ &  Não há dor \\
+                  2 & $= 1$ &  Traços de dor \\
+                  3 & $= 2$ &  Dor fraca \\
+                  4 & $\geq 3$ &  Dor forte \\ \bottomrule
+              \end{tabular}
+          \end{table}
+      \end{minipage}
+  \end{figure}
+\end{frame}
+
+\subsection{Separação --- Treinamento/Teste}
+\begin{frame}
+    \frametitle{Separação --- Treinamento/Teste}
+
+    \begin{minipage}{0.5\linewidth}
+        Sem redução ($N = 48243,\, n=9216$)
+        \begin{itemize}
+            \item Amostras escolhidas de forma aleatória
+            \item Treinamento: $70\%$
+            \item Teste: $30\%$
+        \end{itemize}
+    \end{minipage}%
+    \begin{minipage}{0.5\linewidth}
+        Com redução de amostas ($N = 80,\, n=9216$)
+        \begin{itemize}
+            \item Amostras escolhidas de forma aleatória
+            \item Treinamento: $50\%$
+            \item Teste: $50\%$
+        \end{itemize}
+    \end{minipage}
+
+\end{frame}
+
+\subsection{Métodos Utilizados}
+\begin{frame}
+  \frametitle{Métodos Utilizados}
+  \begin{itemize}
+      \item PCA: $[5,10,100,200,500,1000,2000]$ e $[5,10,20,40]$
+      \item MECS - QDF
+      \item LDF
+      \item LDA - EUC: $[3,5,50,100,250,500,1000]$ e $[2,5,10,20]$
+  \end{itemize}
+\end{frame}
+
+\subsection{Visualização do PCA}
+\begin{frame}
+  \frametitle{Visualização do PCA}
+  \framesubtitle{Primeiros 15 Componentes de 25}
+  \begin{figure}[!htb]
+      \begin{minipage}{0.2\linewidth}
+          \centering
+          \caption{Variância $= 33.83\%$}
+          \includegraphics[width=\linewidth]{./Imagens/PCA/img_autoV_1.png}
+      \end{minipage}%
+      \begin{minipage}{0.2\linewidth}
+          \centering
+          \caption*{Variância $= 9.45\%$}
+          \includegraphics[width=\linewidth]{./Imagens/PCA/img_autoV_2.png}
+      \end{minipage}%
+      \begin{minipage}{0.2\linewidth}
+          \centering
+          \caption*{Variância $= 6.30\%$}
+          \includegraphics[width=\linewidth]{./Imagens/PCA/img_autoV_3.png}
+      \end{minipage}%
+      \begin{minipage}{0.2\linewidth}
+          \centering
+          \caption*{Variância $= 5.74\%$}
+          \includegraphics[width=\linewidth]{./Imagens/PCA/img_autoV_4.png}
+      \end{minipage}%
+      \begin{minipage}{0.2\linewidth}%%%%%%%%%%%%%%
+          \centering
+          \caption*{Variância $= 3.66\%$}
+          \includegraphics[width=\linewidth]{./Imagens/PCA/img_autoV_5.png}
+      \end{minipage}
+      \begin{minipage}{0.2\linewidth}
+          \centering
+          \caption*{Variância $= 2.84\%$}
+          \includegraphics[width=\linewidth]{./Imagens/PCA/img_autoV_6.png}
+      \end{minipage}%
+      \begin{minipage}{0.2\linewidth}
+          \centering
+          \caption*{Variância $= 2.25\%$}
+          \includegraphics[width=\linewidth]{./Imagens/PCA/img_autoV_7.png}
+      \end{minipage}%
+      \begin{minipage}{0.2\linewidth}
+          \centering
+          \caption*{Variância $= 2.01\%$}
+          \includegraphics[width=\linewidth]{./Imagens/PCA/img_autoV_8.png}
+      \end{minipage}%
+      \begin{minipage}{0.2\linewidth}
+          \centering
+          \caption*{Variância $= 1.60\%$}
+          \includegraphics[width=\linewidth]{./Imagens/PCA/img_autoV_9.png}
+      \end{minipage}%
+      \begin{minipage}{0.2\linewidth}%%%%%%%%%%%%%%
+          \centering
+          \caption*{Variância $= 1.52\%$}
+          \includegraphics[width=\linewidth]{./Imagens/PCA/img_autoV_10.png}
+      \end{minipage}
+      \begin{minipage}{0.2\linewidth}
+          \centering
+          \caption*{Variância $= 1.36\%$}
+          \includegraphics[width=\linewidth]{./Imagens/PCA/img_autoV_11.png}
+      \end{minipage}%
+      \begin{minipage}{0.2\linewidth}
+          \centering
+          \caption*{Variância $= 1.14\%$}
+          \includegraphics[width=\linewidth]{./Imagens/PCA/img_autoV_12.png}
+      \end{minipage}%
+      \begin{minipage}{0.2\linewidth}
+          \centering
+          \caption*{Variância $= 1.07\%$}
+          \includegraphics[width=\linewidth]{./Imagens/PCA/img_autoV_13.png}
+      \end{minipage}%
+      \begin{minipage}{0.2\linewidth}
+          \centering
+          \caption*{Variância $= 0.93\%$}
+          \includegraphics[width=\linewidth]{./Imagens/PCA/img_autoV_14.png}
+      \end{minipage}%
+      \begin{minipage}{0.2\linewidth}%%%%%%%%%%%%%%
+          \centering
+          \caption*{Variância $= 0.80\%$}
+          \includegraphics[width=\linewidth]{./Imagens/PCA/img_autoV_15.png}
+      \end{minipage}
+  \end{figure}
+\end{frame}
+
+\section{Resultados}
+
+\subsection{Taxa de Classificação}
+\begin{frame}
+  \frametitle{Taxa de Classificação}
+  \framesubtitle{Com redução ($N = 80$)}
+  \begin{table}[!htb]
+      \centering
+      \begin{tabular}{cccccc}
+          \toprule
+                 & PCA       & 5 & 10 & 20 & 40 \\ \cmidrule[0.8pt]{2-6}
+                 & LDA       & 2 & 5  & 10 & 20 \\ \midrule
+          \multirow{3}{*}{$RR_{train}~[\%]$} & MECS QDF  & 62.50 & 82.50 & \cellcolor{ALUFblue} 97.50 & 25.00* \\
+                                             & LDF       & 50.00 & 57.50 & \cellcolor{ALUFblue} 92.50 & 50.00* \\
+                                             & LDA + EUC & 47.50 & 55.00 & \cellcolor{ALUFblue} 85.00 & 100.0* \\ \midrule
+          \multirow{3}{*}{$RR_{test}~[\%]$}  & MECS QDF  & 25.00 & 27.50 & \cellcolor{ALUFblue} 35.00 & 17.50* \\
+                                             & LDF       & 27.50 & 27.50 & \cellcolor{ALUFblue} 40.00 & 35.00* \\
+                                             & LDA + EUC & 30.00 & 27.50 & \cellcolor{ALUFblue} 40.00 & 35.00* \\ \bottomrule
+      \end{tabular}
+  \end{table}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Taxa de Classificação}
+  \framesubtitle{Sem redução ($N = 48243$)}
+  \begin{table}[!htb]
+      \centering
+      \begin{tabular}{ccccccccc}
+          \toprule
+                 & PCA       & 5 & 10 & 100 & 200 & 500 & 1000 & 2000 \\ \cmidrule[0.8pt]{2-9}
+                 & LDA       & 3 & 5  & 50  & 100 & 250 & 500  & 1000 \\ \midrule
+          \multirow{3}{*}{$RR_{train}~[\%]$} & MECS QDF  & 43.04 & \cellcolor{ALUFblue} 54.98 & 82.71 & 82.71 & 82.71 & 82.71 & 82.71 \\
+                                             & LDF       & 34.89 & \cellcolor{ALUFblue} 48.92 & 82.71 & 82.71 & 82.71 & 82.71 & 82.71 \\
+                                             & LDA + EUC & 34.91 & 50.12 & 80.04 & 84.99 & 90.09 & 93.13 & \cellcolor{ALUFblue} 95.20 \\ \midrule
+          \multirow{3}{*}{$RR_{test}~[\%]$} & MECS QDF  & 43.29 & \cellcolor{ALUFblue} 54.94 & 82.71 & 82.71 & 82.71 & 82.71 & 82.71 \\
+                                            & LDF       & 34.59 & \cellcolor{ALUFblue} 49.08 & 82.71 & 82.71 & 82.71 & 82.71 & 82.71 \\
+                                            & LDA + EUC & 34.58 & 50.05 & 79.73 & 84.83 & 90.02 & 92.49 & \cellcolor{ALUFblue} 93.53 \\ \bottomrule
+      \end{tabular}
+  \end{table}
+\end{frame}
+
+\subsection{MECS QDF --- LDF e a Taxa de $82.71\%$}
+
+\begin{frame}
+    \frametitle{MECS QDF --- LDF e a Taxa de $82.71\%$}
+    \begin{equation*}
+        d = -\frac 1 2 \log{\left|S_{mix}\right|} - \frac 1 2 (x - \overline{x})S_{mix}^{-1}(x - \overline{x}^T)
+    \end{equation*}
+\end{frame}
+
+\begin{frame}
+    \frametitle{MECS QDF --- LDF e a Taxa de $82.71\%$}
+    \begin{align*}
+        d &= -\frac 1 2 \log{\textcolor{red}{\left|S_{mix}\right|}} - \frac 1 2 (x - \overline{x})S_{mix}^{-1}(x - \overline{x}^T) \Rightarrow \left|S_{mix}\right| = \infty \\
+        d &= -\frac 1 2 \infty - \frac 1 2 (\cdots) = -\infty
+    \end{align*}
+
+    Para o LDF:
+
+    \begin{align*}
+        d &= -\frac 1 2 \log{\textcolor{red}{\left|S_{p}\right|}} - \frac 1 2 (x - \overline{x})S_{p}^{-1}(x - \overline{x}^T) \Rightarrow \left|S_{p}\right| = \infty \\
+        d &= -\frac 1 2 \infty - \frac 1 2 (\cdots) = -\infty
+    \end{align*}
+
+    E a taxa de classificação:
+
+    \begin{align*}
+        RR~[\%] = \frac{N_{acertos}}{N_{erros}} = \frac{27932}{33770} = 82.71\%
+    \end{align*}
+\end{frame}
+
+\section{Conclusão}
+
+\begin{frame}
+\frametitle{Conclusão}
+    \begin{itemize}
+        \item Sem realizar a redução de amostras houve um melhor desempenho dos
+            algoritmos, em especial o LDA+EUC, que chegou próximo de $94\%$ de
+            taxa de reconhecimento no conjunto de teste.
+        \item Existe uma grande dificuldade (computacional) em trabalhar com
+            resoluções um pouco mais altas, $200 \times 200$ por exemplo.
+    \end{itemize}
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Fim}
+\begin{frame}
+  \frametitle{Fim}
+  \begin{minipage}[!htb]{0.30\linewidth}
+    \huge Dúvidas?
+  \end{minipage}
+\end{frame}
+
+%\ThankYouFrame
+
+\end{document}
